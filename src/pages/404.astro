@@ -1,8 +1,9 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { webPageJsonLd } from "../lib/seo";
 ---
 
-<BaseLayout title="Not found" description="Page not found.">
+<BaseLayout title="Not found" description="Page not found." jsonLd={webPageJsonLd({ name: "Not found", description: "Page not found.", url: "/404" })}>
   <section class="hero" style="min-height: 50vh;">
     <h1 class="hero__headline">404</h1>
     <p class="hero__lede">That route isn’t on this flight path.</p>

@@ -21,3 +21,30 @@ test("leaves empty content and malformed email encodings unchanged", () => {
     assert.equal(cleanLegacyLinks(input), input);
   }
 });
+
+test("decodes Cloudflare HTML attributes and fragment links", () => {
+  const hex = "660f0800092601090a0203084b110f0801154b1409041f084805090b";
+  const expected = '<a href="mailto:info@golden-wings-robyn.com">info@golden-wings-robyn.com</a>';
+  for (const input of [
+    `<a href="/cdn-cgi/l/email-protection" data-cfemail="${hex}">[email protected]</a>`,
+    `<span class="__cf_email__" data-cfemail='${hex}'>[email protected]</span>`,
+    `<span data-cfemail=${hex}>[email protected]</span>`,
+    `<a href='/cdn-cgi/l/email-protection#${hex}'>[email protected]</a>`,
+  ]) {
+    assert.equal(cleanLegacyLinks(input), expected);
+  }
+  assert.equal(cleanLegacyLinks(`<span>Contact: <span data-cfemail="${hex}">hidden</span></span>`), `<span>Contact: ${expected}</span>`);
+});
+
+test("preserves unrelated HTML and malformed data-cfemail", () => {
+  for (const input of [
+    '<a href="mailto:info@example.com">Email</a>',
+    '<span data-cfemail="">Empty</span>',
+    '<span data-cfemail="zz">Invalid</span>',
+    '<a data-cfemail="00ff">Invalid UTF-8</a>',
+    '<span data-cfemail="006162">Not an email</span>',
+    '<span data-cfemail="0">Odd hex</span>',
+  ]) {
+    assert.equal(cleanLegacyLinks(input), input);
+  }
+});

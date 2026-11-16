@@ -17,7 +17,7 @@ export default defineConfig({
         const pathname = new URL(page).pathname.replace(/\/+$/, "") || "/";
         return (
           !Object.hasOwn(redirects, pathname) &&
-          !/^\/(?:[45]\d{2}|cf-[45]\d{2}|error(?:s)?|not-found)(?:\.html)?(?:\/|$)/i.test(pathname) &&
+          !/^\/(?:cf-[^/]*|(?:[45]\d{2}|error(?:s)?|not-found)(?:\.html)?)(?:\/|$)/i.test(pathname) &&
           !page.includes(
             "golden-wings-takes-flight-celebrating-wins-at-clown-international-and-independent-shorts-awards",
           ) &&
