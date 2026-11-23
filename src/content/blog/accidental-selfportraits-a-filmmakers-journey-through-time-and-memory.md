@@ -56,7 +56,7 @@ As the scene brightens, the music shifts gracefully to Clair de Lune, unfolding 
 
 The ascent continues, rising ever higher until, at the summit, a blinding white flash blankets the screen. Edith Piaf’s haunting final notes of La Marseillaise echo, closing this intimate and poetic journey through the heart of Paris at springtime.
 
-Learn more about the project at [Golden Wings official site](https://www.golden-wings-robyn.com).
+Learn more about the project at [Golden Wings official site](/).
 
 ## When Your Opening Shot Reveals More Than You Expected
 
@@ -66,7 +66,7 @@ That moment, in retrospect, was cinematic déjà vu. The shot I insisted on keep
 
    "Hurry up, what are you doing? Look at him. Are you listening to me? Why are you taking so long?”
 
-That shot became the first frame of a film that would [tour global festivals](https://www.golden-wings-robyn.com) and win multiple awards.
+That shot became the first frame of a film that would [tour global festivals](/) and win multiple awards.
 
 For a personal look behind the scenes, visit my blog: [indiedocjourney.wordpress.com][1].
 

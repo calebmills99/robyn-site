@@ -13,6 +13,7 @@ function decodeEmail(hex) {
 
 export function cleanLegacyLinks(markdown) {
   return markdown
+    .replace(/(\]\(<?|\bhref\s*=\s*["'])https?:\/\/www\.golden-wings-robyn\.com\/?(?=[>)"'\s])/gi, "$1/")
     .replace(/\[([^\]\n]*)\]\(\/indie-doc-journey\/(?:category|tag)\/[^\s)]*\)/g, "$1")
     .replace(/\[[^\]\n]*\]\(\/cdn-cgi\/l\/email-protection#([0-9a-f]+)\)/gi, (link, hex) => {
       const email = decodeEmail(hex);

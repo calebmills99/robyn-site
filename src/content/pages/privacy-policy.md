@@ -15,7 +15,7 @@ Effective Date: March 9, 2025
 
 1. Introduction
 
-Welcome to [Golden Wings] ("we," "our," "us"). We are committed to protecting your privacy and ensuring that your personal information is handled securely and responsibly. This Privacy Policy outlines how we collect, use, and protect your personal data when you visit our website [[www.golden-wings-robyn.com](http://www.golden-wings-robyn.com)] ("Site") and subscribe to our newsletters or marketing communications.
+Welcome to [Golden Wings] ("we," "our," "us"). We are committed to protecting your privacy and ensuring that your personal information is handled securely and responsibly. This Privacy Policy outlines how we collect, use, and protect your personal data when you visit our website [[www.golden-wings-robyn.com](/)] ("Site") and subscribe to our newsletters or marketing communications.
 
 2. Information We Collect
 

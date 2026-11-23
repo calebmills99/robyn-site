@@ -2,6 +2,15 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { cleanLegacyLinks } from "./clean-legacy-links.mjs";
 
+test("updates scraped homepage link destinations while preserving labels", () => {
+  const input = '[[www.golden-wings-robyn.com](http://www.golden-wings-robyn.com)] [Official Film Website](https://www.golden-wings-robyn.com/ "Golden Wings") <a href="https://www.golden-wings-robyn.com">Home</a>';
+  const expected = '[[www.golden-wings-robyn.com](/)] [Official Film Website](/ "Golden Wings") <a href="/">Home</a>';
+  assert.equal(cleanLegacyLinks(input), expected);
+
+  const other = "[Press Kit](https://www.golden-wings-robyn.com/press-kit) [External](https://www.golden-wings-robyn.com.example)";
+  assert.equal(cleanLegacyLinks(other), other);
+});
+
 test("unwraps taxonomy links without changing labels or other links", () => {
   assert.equal(
     cleanLegacyLinks("[Film & TV](/indie-doc-journey/category/Film+%26+TV)[#Film](/indie-doc-journey/tag/%23Film) [Journey](/indie-doc-journey)"),
