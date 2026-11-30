@@ -4,13 +4,17 @@ const crypto = require('crypto');
 const https = require('https');
 const http = require('http');
 
-const site = 'E:/~GoldenWings/presskit/robyn-site';
+const site = path.resolve(__dirname, '..');
 const blogDir = path.join(site, 'src/content/blog');
 const outDir = path.join(site, 'public/blog');
-const migBlog = 'E:/~GoldenWings/presskit/migration/content/blog';
+const siblingBlog = path.resolve(site, '../migration/content/blog');
+const migBlog = fs.existsSync(siblingBlog)
+  ? siblingBlog
+  : 'E:/~GoldenWings/presskit/migration/content/blog';
+const dirs = [blogDir, migBlog].filter((dir) => fs.existsSync(dir));
 
-if (!fs.existsSync(blogDir) && !fs.existsSync(migBlog)) {
-  console.warn('mirror-wp-uploads: skip (Windows presskit paths not available)');
+if (!dirs.length) {
+  console.warn('mirror-wp-uploads: skip (no blog content directories found)');
   process.exit(0);
 }
 
@@ -62,8 +66,6 @@ const hotlinkRe = /https?:\/\/(?:(?:indiedocjourney\.wordpress\.com|indiedocjour
 (async () => {
   const cache = new Map();
   let filesTouched = 0, replacements = 0;
-  const dirs = [blogDir];
-  if (fs.existsSync(migBlog)) dirs.push(migBlog);
   for (const dir of dirs) {
     for (const name of fs.readdirSync(dir)) {
       if (!name.endsWith('.md')) continue;

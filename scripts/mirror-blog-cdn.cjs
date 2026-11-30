@@ -1,12 +1,16 @@
 const fs = require('fs');
 const path = require('path');
-const presskit = 'E:/~GoldenWings/presskit';
-const mapPath = path.join(presskit, 'migration/asset-map.json');
-const blogDir = path.join(presskit, 'robyn-site/src/content/blog');
-const pagesDir = path.join(presskit, 'robyn-site/src/content/pages');
-const migBlog = path.join(presskit, 'migration/content/blog');
-const migPages = path.join(presskit, 'migration/content/pages');
-const outDir = path.join(presskit, 'robyn-site/public/blog');
+const site = path.resolve(__dirname, '..');
+const siblingMigration = path.resolve(site, '../migration');
+const migration = fs.existsSync(path.join(siblingMigration, 'asset-map.json'))
+  ? siblingMigration
+  : 'E:/~GoldenWings/presskit/migration';
+const mapPath = path.join(migration, 'asset-map.json');
+const blogDir = path.join(site, 'src/content/blog');
+const pagesDir = path.join(site, 'src/content/pages');
+const migBlog = path.join(migration, 'content/blog');
+const migPages = path.join(migration, 'content/pages');
+const outDir = path.join(site, 'public/blog');
 
 if (!fs.existsSync(mapPath)) {
   console.warn(`mirror-blog-cdn: skip (missing ${mapPath})`);
@@ -41,7 +45,7 @@ let mappedOk = 0, mappedErr = 0;
 for (const [k, v] of Object.entries(map)) {
   if (!v || !v.file) { mappedErr++; continue; }
   mappedOk++;
-  const abs = path.join(presskit, 'migration', v.file);
+  const abs = path.join(migration, v.file);
   const ext = path.extname(v.file) || '.bin';
   const localName = `${v.hash}${ext}`;
   const entry = { abs, localName, hash: v.hash, srcKey: k };
